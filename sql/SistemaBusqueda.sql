@@ -125,7 +125,7 @@ CREATE TABLE Informes
 );
 GO
 
--- Actualización: Se agregegó el campo asesor a las tablas Proyectos y LineasInvestigacion
+-- Actualización 19-11-2026: Se agregegó el campo asesor a las tablas Proyectos y LineasInvestigacion
 
 ALTER TABLE dbo.Proyectos
 ADD Asesor NVARCHAR(150) NULL;
@@ -134,6 +134,20 @@ GO
 ALTER TABLE dbo.LineasInvestigacion
 ADD Asesor NVARCHAR(150) NULL;
 GO
+
+-- Actualización 19-11-2026: Se agregaron los campos Colaborador a las tablas Proyectos y LineasInvestigacion
+
+IF COL_LENGTH('dbo.Proyectos', 'Colaborador') IS NULL
+BEGIN
+    ALTER TABLE dbo.Proyectos
+    ADD Colaborador NVARCHAR(150) NULL;
+END;
+
+IF COL_LENGTH('dbo.LineasInvestigacion', 'Colaborador') IS NULL
+BEGIN
+    ALTER TABLE dbo.LineasInvestigacion
+    ADD Colaborador NVARCHAR(150) NULL;
+END;
 
 -- Comprobar que existen las seis tablas
 

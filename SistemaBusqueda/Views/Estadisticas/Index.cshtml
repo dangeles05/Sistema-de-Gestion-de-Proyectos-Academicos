@@ -1,0 +1,343 @@
+﻿@model SistemaBusqueda.Models.Estadisticas.EstadisticasViewModel
+
+@{
+    ViewData["Title"] = "Estadísticas";
+
+    var opcionesJson = new System.Text.Json.JsonSerializerOptions(
+        System.Text.Json.JsonSerializerDefaults.Web
+    );
+}
+
+<partial name="_EncabezadoSistema" />
+
+<div class="mb-4">
+    <h2 class="fw-bold">Estadísticas generales</h2>
+    <p class="text-muted">
+        Consulta y analiza la información registrada en el
+        Sistema.
+    </p>
+</div>
+
+<div class="container-fluid py-4">
+
+    <!-- Estadísticas por asesor o colaborador -->
+    <div class="card shadow-sm rounded-3 mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Estadísticas por responsable o colaborador</h5>
+
+            <form method="get"
+                  asp-controller="Estadisticas"
+                  asp-action="Index"
+                  class="row g-3 align-items-end mb-4">
+
+                <div class="col-md-5">
+                    <label for="asesor" class="form-label">
+                        Responsable:
+                    </label>
+
+                    <select id="asesor" name="asesor"
+                            class="form-select">
+                        @foreach (var nombre in Model.Asesores)
+                        {
+                            if (nombre == Model.AsesorSeleccionado)
+                            {
+                                <option value="@nombre" selected>
+                                    @nombre
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@nombre">
+                                    @nombre
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="rol" class="form-label">
+                        Rol:
+                    </label>
+
+                    <select id="rol" name="rol" class="form-select">
+                        @if (Model.RolSeleccionado == "Asesor")
+                        {
+                            <option value="Asesor" selected>Asesor</option>
+                            <option value="Colaborador">Colaborador</option>
+                        }
+                        else
+                        {
+                            <option value="Asesor">Asesor</option>
+                            <option value="Colaborador" selected>Colaborador</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">
+                        Consultar
+                    </button>
+                </div>
+            </form>
+
+            @if (Model.Asesores.Count == 0)
+            {
+                <p class="text-muted">
+                    Todavía no hay asesores o colaboradores registrados.
+                </p>
+            }
+            else
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <h6>Proyectos por año</h6>
+                        <canvas id="proyectosAsesor"></canvas>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h6>Líneas por año</h6>
+                        <canvas id="lineasAsesor"></canvas>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Evolución anual general -->
+    <div class="card shadow-sm rounded-3 mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Evolución anual</h5>
+            <p class="text-muted">
+                Comparación anual de las horas de investigación de los proyectos
+                y la cantidad de líneas de investigación registradas.
+            </p>
+            <canvas id="evolucionAnual"></canvas>
+        </div>
+    </div>
+
+    <!-- Distribuciones -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded-3 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Proyectos por categoría
+                    </h5>
+                    <canvas id="proyectosCategoria"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded-3 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Líneas por área de conocimiento
+                    </h5>
+                    <canvas id="lineasArea"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded-3 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Informes por destinatario
+                    </h5>
+                    <canvas id="informesDestinatario"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary btn-sm">
+        Regresar al inicio
+    </a>
+</div>
+
+<!-- Gráficas -->
+@section Scripts {
+    <script src="~/lib/chart.js/chart.umd.min.js"></script>
+
+    <script>
+        const evolucion = @Html.Raw(
+                    System.Text.Json.JsonSerializer.Serialize(
+                            Model.EvolucionAnual, opcionesJson
+                    )
+            );
+
+        console.table(evolucion);
+
+    const proyectosAsesor = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                        Model.ProyectosPorAnioAsesor, opcionesJson
+                )
+        );
+
+    const lineasAsesor = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                        Model.LineasPorAnioAsesor, opcionesJson
+                )
+        );
+
+    const proyectosCategoria = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                        Model.ProyectosPorCategoria, opcionesJson
+                )
+        );
+
+    const lineasArea = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                        Model.LineasPorArea, opcionesJson
+                )
+        );
+
+    const informesDestinatario = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                        Model.InformesPorDestinatario, opcionesJson
+                )
+        );
+
+    const anios = evolucion.map(x => x.anio);
+    const tieneAsesor = document.getElementById("proyectosAsesor");
+
+        function crearBarras(id, etiquetas, valores, titulo) {
+            const elemento = document.getElementById(id);
+            if (!elemento) return;
+
+            new Chart(elemento, {
+                type: "bar",
+                data: {
+                    labels: etiquetas,
+                    datasets: [{
+                        label: titulo,
+                        data: valores,
+                        backgroundColor: "#285A8E"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    }
+                }
+            });
+        }
+
+        function crearCircular(id, elementos) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+
+            new Chart(canvas, {
+                type: "pie",
+                data: {
+                    labels: elementos.map(x => x.nombre),
+                    datasets: [{
+                        data: elementos.map(x => x.cantidad)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "bottom" }
+                    }
+                }
+            });
+        }
+
+        // Gráficas por asesor o colaborador.
+        if (tieneAsesor) {
+            crearBarras(
+                "proyectosAsesor",
+                anios,
+                anios.map(anio =>
+                    proyectosAsesor.find(x => x.anio === anio)?.proyectos ?? 0
+                ),
+                "Proyectos"
+            );
+
+            crearBarras(
+                "lineasAsesor",
+                anios,
+                anios.map(anio =>
+                    lineasAsesor.find(x => x.anio === anio)?.lineas ?? 0
+                ),
+                "Líneas de investigación"
+            );
+        }
+
+        // Evolución anual: proyectos y horas de investigación.
+        const evolucionCanvas = document.getElementById("evolucionAnual");
+
+        if (evolucionCanvas) {
+            new Chart(evolucionCanvas, {
+                type: "bar",
+                data: {
+                    labels: anios,
+                    datasets: [
+                        {
+                            label: "Horas de investigación (Proyectos)",
+                            data: evolucion.map(x => x.horasInvestigacion),
+                            backgroundColor: "#285A8E",
+                            yAxisID: "yHoras"
+                        },
+                        {
+                            label: "Líneas de investigación",
+                            data: evolucion.map(x => x.lineas),
+                            backgroundColor: "#69A3A8",
+                            yAxisID: "yLineas"
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    interaction: {
+                        mode: "index",
+                        intersect: false
+                    },
+                    scales: {
+                        yHoras: {
+                            type: "linear",
+                            position: "left",
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Horas de investigación"
+                            }
+                        },
+                        yLineas: {
+                            type: "linear",
+                            position: "right",
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            },
+                            title: {
+                                display: true,
+                                text: "Cantidad de líneas"
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        crearCircular("proyectosCategoria", proyectosCategoria);
+        crearCircular("lineasArea", lineasArea);
+        crearCircular("informesDestinatario", informesDestinatario);
+    </script>
+}

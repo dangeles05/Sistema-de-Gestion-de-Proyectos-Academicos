@@ -1,0 +1,279 @@
+﻿@model SistemaBusqueda.Models.Proyecto
+
+@{
+    ViewData["Title"] = "Registro de Proyecto";
+}
+
+<partial name="_EncabezadoSistema" />
+
+<h2 class="mb-4">Registro de Proyecto</h2>
+
+<form asp-action="GuardarProyecto"
+      asp-controller="Documentos"
+      method="post"
+      enctype="multipart/form-data">
+
+    <!-- =========================
+         INFORMACIÓN GENERAL
+    ========================== -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Información General
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+
+                <label asp-for="Nombre" class="form-label"></label>
+
+                <input asp-for="Nombre"
+                       class="form-control"
+                       placeholder="Ingrese el nombre del proyecto" />
+
+                <span asp-validation-for="Nombre"
+                      class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label asp-for="Categoria" class="form-label"></label>
+
+                <select asp-for="Categoria"
+                        class="form-select">
+
+                    <option value="">
+                        Seleccione una categoría
+                    </option>
+
+                    <option>
+                        Sector agroindustrial
+                    </option>
+
+                    <option>
+                        Bienes de consumo final
+                    </option>
+
+                    <option>
+                        Sector energético y Electromovilidad
+                    </option>
+
+                    <option>
+                        Tecnologías para la salud humana
+                    </option>
+
+                    <option>
+                        Sostenibilidad ambiental
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Categoria"
+                      class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-3">
+                <label asp-for="Asesor" class="form-label"></label>
+
+                <input asp-for="Asesor"
+                       class="form-control" />
+
+                <span asp-validation-for="Asesor"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Colaborador" class="form-label"></label>
+
+                <input asp-for="Colaborador"
+                       class="form-control"/>
+
+                <span asp-validation-for="Colaborador"
+                      class="text-danger"></span>
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Fecha"
+                           class="form-label"></label>
+
+                    <input asp-for="Fecha"
+                           type="month"
+                           class="form-control" />
+
+                    <span asp-validation-for="Fecha"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="HorasInvestigacion"
+                           class="form-label"></label>
+
+                    <input asp-for="HorasInvestigacion"
+                           type="number"
+                           min="0"
+                           class="form-control"
+                           placeholder="Ingrese las horas de investigación" />
+
+                    <span asp-validation-for="HorasInvestigacion"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PARTICIPANTES
+    ========================== -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Participantes
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Lider"
+                           class="form-label"></label>
+
+                    <input asp-for="Lider"
+                           class="form-control"
+                           placeholder="Nombre del líder" />
+
+                    <span asp-validation-for="Lider"
+                          class="text-danger"></span>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Integrante1"
+                           class="form-label"></label>
+
+                    <input asp-for="Integrante1"
+                           class="form-control" />
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Integrante2"
+                           class="form-label"></label>
+
+                    <input asp-for="Integrante2"
+                           class="form-control" />
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Integrante3"
+                           class="form-label"></label>
+
+                    <input asp-for="Integrante3"
+                           class="form-control" />
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Integrante4"
+                           class="form-label"></label>
+
+                    <input asp-for="Integrante4"
+                           class="form-control" />
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Integrante5"
+                           class="form-label"></label>
+
+                    <input asp-for="Integrante5"
+                           class="form-control" />
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         DOCUMENTO
+    ========================== -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Documento
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Archivo PDF
+                </label>
+
+                <input type="file"
+                       name="archivo"
+                       class="form-control"
+                       accept=".pdf" />
+
+                <div class="form-text">
+                    Seleccione el archivo PDF correspondiente al proyecto.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         BOTONES
+    ========================== -->
+
+    <partial name="_BotonesFormulario" />
+
+</form>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

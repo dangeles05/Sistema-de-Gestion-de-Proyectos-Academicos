@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema de Gestión de Proyectos Académicos</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/docs.css" asp-append-version="true" />
+
+    <!-- Fuente Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+</head>
+
+<body>
+
+    <header class="encabezado-principal">
+
+        <div class="container">
+
+            <img src="~/imgs/membrete.jpg"
+                 class="img-fluid"
+                 alt="Departamento de Posgrado e Investigación" />
+
+        </div>
+
+    </header>   
+
+    <!-- Barra superior -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               asp-controller="Home"
+               asp-action="Index">
+                <img src="~/imgs/tecnm.png" alt="SGPA" style="height: 60px; width: auto;" />
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- aquí va la invocación a el metodo Inicio-->
+
+                    <li class="nav-item navbar-brand fw-bold">
+
+                        <a class="nav-link"
+                           asp-controller="Documentos"
+                           asp-action="Subir">
+
+                            Subir documento
+
+                        </a>
+
+                    </li>
+
+                    <!-- aqui va la invocación a el metodo JSON-->
+
+                    <li class="nav-item navbar-brand fw-bold">
+
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Acerca">
+
+                            Acerca
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="container mt-4">
+
+        @RenderBody()
+
+    </div>
+
+    <footer class="text-center mt-5 mb-4 text-muted">
+
+        <br />
+
+        Departamento de Posgrado e Investigación
+
+        <br />
+
+        ITSOEH
+
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

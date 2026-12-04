@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Subir Documento";
+}
+
+<partial name="_EncabezadoSistema" />
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Subir documento</h2>
+        <p class="text-muted">
+            Selecciona el tipo de documento que deseas registrar en el sistema.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Tarjeta: Proyecto -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a asp-controller="Documentos"
+               asp-action="SeleccionarTipo"
+               asp-route-tipoDocumento="Proyecto"
+               class="text-decoration-none text-reset">
+
+                <div class="card h-100 shadow-sm documento-reciente-card">
+
+                    <div class="bg-light d-flex align-items-center justify-content-center border-bottom"
+                         style="height: 180px;">
+
+                        <img src="~/imgs/pdf.png"
+                             alt="Archivo PDF"
+                             class="img-fluid"
+                             style="max-height: 125px; max-width: 125px; object-fit: contain;" />
+
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">
+                            Proyecto
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            Registra un proyecto académico y sus integrantes.
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white text-center">
+                        <span class="btn btn-primary btn-sm">
+                            Seleccionar
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+
+        <!-- Tarjeta: Línea de investigación -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a asp-controller="Documentos"
+               asp-action="SeleccionarTipo"
+               asp-route-tipoDocumento="Linvestigacion"
+               class="text-decoration-none text-reset">
+
+                <div class="card h-100 shadow-sm documento-reciente-card">
+
+                    <div class="bg-light d-flex align-items-center justify-content-center border-bottom"
+                         style="height: 180px;">
+
+                        <img src="~/imgs/pdf.png"
+                             alt="Archivo PDF"
+                             class="img-fluid"
+                             style="max-height: 125px; max-width: 125px; object-fit: contain;" />
+
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">
+                            Línea de investigación
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            Registra una línea de investigación del departamento.
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white text-center">
+                        <span class="btn btn-primary btn-sm">
+                            Seleccionar
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+
+        <!-- Tarjeta: Informe -->
+        <div class="col-12 col-sm-6 col-lg-4">
+            <a asp-controller="Documentos"
+               asp-action="SeleccionarTipo"
+               asp-route-tipoDocumento="Informe"
+               class="text-decoration-none text-reset">
+
+                <div class="card h-100 shadow-sm documento-reciente-card">
+
+                    <div class="bg-light d-flex align-items-center justify-content-center border-bottom"
+                         style="height: 180px;">
+
+                        <img src="~/imgs/pdf.png"
+                             alt="Archivo PDF"
+                             class="img-fluid"
+                             style="max-height: 125px; max-width: 125px; object-fit: contain;" />
+
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">
+                            Informe
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            Registra un informe y adjunta su archivo PDF.
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white text-center">
+                        <span class="btn btn-primary btn-sm">
+                            Seleccionar
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>

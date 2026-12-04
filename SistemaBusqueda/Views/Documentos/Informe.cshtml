@@ -1,0 +1,89 @@
+﻿@model SistemaBusqueda.Models.Informe
+
+@{
+    ViewData["Title"] = "Nuevo Informe";
+}
+
+<partial name="_EncabezadoSistema" />
+
+<h2 class="mb-4">Registro de Informe</h2>
+
+<form asp-action="GuardarInforme"
+      asp-controller="Documentos"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            Información del Informe
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label asp-for="Nombre"></label>
+                <input asp-for="Nombre" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CodigoFolio"></label>
+                <input asp-for="CodigoFolio" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AutorResponsable"></label>
+                <input asp-for="AutorResponsable" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Fecha" class="form-label"></label>
+
+                <input asp-for="Fecha"
+                       type="month"
+                       class="form-control"
+                       placeholder="MM/YYYY" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Destinatario"></label>
+
+                <select asp-for="Destinatario" class="form-select">
+
+                    <option value="">Seleccione un destinatario</option>
+
+                    <option>Departamento de Posgrado e Investigación</option>
+
+                    <option>Subdirección de Posgrado e Investigación</option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Archivo PDF
+                </label>
+
+                <input type="file"
+                       name="archivo"
+                       class="form-control"
+                       accept=".pdf" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <partial name="_BotonesFormulario" />
+
+</form>

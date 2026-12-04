@@ -1,0 +1,314 @@
+﻿@model IEnumerable<SistemaBusqueda.Models.Documento>
+
+@{
+	ViewData["Title"] = "Documentos";
+	int totalDocumentos = ViewBag.TotalDocumentos ?? 0;
+}
+
+<partial name="_EncabezadoSistema" />
+
+@if (TempData["MensajeExito"] != null)
+{
+	<div class="alert alert-success alert-dismissible fade show" role="alert">
+		@TempData["MensajeExito"]
+		<button type="button"
+				class="btn-close"
+				data-bs-dismiss="alert"
+				aria-label="Cerrar"></button>
+	</div>
+}
+
+@if (TempData["MensajeError"] != null)
+{
+	<div class="alert alert-danger alert-dismissible fade show" role="alert">
+		@TempData["MensajeError"]
+		<button type="button"
+				class="btn-close"
+				data-bs-dismiss="alert"
+				aria-label="Cerrar"></button>
+	</div>
+}
+
+<div class="mb-4">
+	<h2 class="mb-2">Documentos registrados</h2>
+	<p class="text-muted mb-0">
+	</p>
+</div>
+
+<!-- Contador general -->
+<div class="card shadow-sm mb-4">
+	<div class="card-body d-flex align-items-center gap-3">
+		<img src="~/imgs/pdf.png" style="width: 50px; height: 50px; object-fit: contain;" />
+		<div>
+			<h3 class="mb-1 fw-bold">
+				@totalDocumentos.ToString("N0")
+				@(totalDocumentos == 1 ? "documento registrado" : "documentos registrados")
+			</h3>
+
+			<p class="text-muted mb-0">
+				Total de archivos registrados en el sistema
+			</p>
+		</div>
+	</div>
+</div>
+
+
+
+<!-- Filtros y ordenamiento -->
+<div class="card shadow-sm mb-4">
+	<div class="card-body">
+		<h5 class="card-title mb-3">
+			<i class="bi bi-funnel"></i>
+			Filtrar y ordenar documentos
+		</h5>
+
+		<form asp-controller="Documentos"
+			  asp-action="ListaDocumentos"
+			  method="get">
+
+			<div class="row g-3">
+
+				<!-- Año -->
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label for="anio" class="form-label">
+						Año
+					</label>
+
+					<select name="anio" id="anio"
+							class="form-select">
+						<option value="">Todos los años</option>
+
+						@foreach (short anioDisponible in
+							(List<short>)ViewBag.AniosDisponibles)
+						{
+							<option value="@anioDisponible"
+									selected="@(ViewBag.AnioSeleccionado != null
+												&& (int)ViewBag.AnioSeleccionado == anioDisponible
+												? "selected" : null)">
+									@anioDisponible
+							</option>
+						}
+					</select>
+
+				</div>
+
+				<!-- Mes -->
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label for="mes" class="form-label">
+						Mes
+					</label>
+
+					<select name="mes" id="mes"
+							class="form-select">
+						<option value="">Todos los meses</option>
+
+						@{
+							var meses = new[]
+							{
+												"Enero", "Febrero", "Marzo",
+												"Abril", "Mayo", "Junio",
+												"Julio", "Agosto", "Septiembre",
+												"Octubre", "Noviembre", "Diciembre"
+												};
+						}
+
+						@for (int i = 0; i < meses.Length; i++)
+						{
+							<option value="@(i + 1)"
+									selected="@(ViewBag.MesSeleccionado != null
+																											&& (int)ViewBag.MesSeleccionado == i + 1
+																											? "selected" : null)">
+							@meses[i]
+						</option>
+												}
+					</select>
+				</div>
+
+				<!-- Tipo -->
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label for="tipo" class="form-label">
+						Tipo de documento
+					</label>
+
+					<select name="tipo" id="tipo"
+							class="form-select">
+						<option value="">Todos los tipos</option>
+
+						<option value="Proyecto"
+								selected="@(ViewBag.TipoSeleccionado == "Proyecto"
+																						? "selected" : null)">
+							Proyecto
+						</option>
+
+						<option value="LineaInvestigacion"
+								selected="@(ViewBag.TipoSeleccionado == "LineaInvestigacion"
+																						? "selected" : null)">
+							Línea de investigación
+						</option>
+
+						<option value="Informe"
+								selected="@(ViewBag.TipoSeleccionado == "Informe"
+																						? "selected" : null)">
+							Informe
+						</option>
+					</select>
+				</div>
+
+				<!-- Orden -->
+				<div class="col-12 col-sm-6 col-lg-3">
+					<label for="orden" class="form-label">
+						Ordenar por
+					</label>
+
+					<select name="orden" id="orden"
+							class="form-select">
+						<option value="fechaDesc"
+								selected="@(ViewBag.OrdenSeleccionado == "fechaDesc"
+																						? "selected" : null)">
+							Más recientes
+						</option>
+
+						<option value="fechaAsc"
+								selected="@(ViewBag.OrdenSeleccionado == "fechaAsc"
+																						? "selected" : null)">
+							Más antiguos
+						</option>
+
+						<option value="nombreAsc"
+								selected="@(ViewBag.OrdenSeleccionado == "nombreAsc"
+																						? "selected" : null)">
+							Nombre: A - Z
+						</option>
+
+						<option value="nombreDesc"
+								selected="@(ViewBag.OrdenSeleccionado == "nombreDesc"
+																						? "selected" : null)">
+							Nombre: Z - A
+						</option>
+					</select>
+				</div>
+
+			</div>
+
+			<div class="d-flex flex-wrap gap-2 mt-3">
+				<button type="submit" class="btn btn-primary">
+					<i class="bi bi-funnel"></i>
+					Aplicar filtros
+				</button>
+
+				<a asp-controller="Documentos"
+				   asp-action="ListaDocumentos"
+				   class="btn btn-outline-secondary">
+					<i class="bi bi-arrow-counterclockwise"></i>
+					Limpiar filtros
+				</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+
+<!-- Catálogo completo -->
+<div class="card shadow-sm">
+	<div class="card-header d-flex justify-content-between
+                align-items-center flex-wrap gap-2">
+		<span>Catálogo completo</span>
+
+		<a asp-controller="Home"
+		   asp-action="Index"
+		   class="btn-primary btn-sm">
+			Regresar al inicio
+		</a>
+	</div>
+
+	<div class="card-body">
+
+		@if (Model == null || !Model.Any())
+		{
+			<div class="alert alert-info mb-0">
+				Aún no hay documentos registrados en el sistema.
+			</div>
+		}
+		else
+		{
+			<div class="table-responsive">
+				<table class="table table-hover align-middle">
+					<thead>
+						<tr>
+							<th>Nombre</th>
+							<th>Tipo de Documento</th>
+							<th>Fecha</th>
+							<th class="text-center">Acción</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						@foreach (var documento in Model)
+						{
+							<tr>
+								<td>@documento.Nombre</td>
+
+								<td>
+									@switch (documento.TipoDocumento)
+									{
+										case "Proyecto":
+											<span>Proyecto</span>
+											break;
+
+										case "LineaInvestigacion":
+											<span>Línea de investigación</span>
+											break;
+
+										case "Informe":
+											<span>Informe</span>
+											break;
+
+										default:
+											<span>@documento.TipoDocumento</span>
+											break;
+									}
+								</td>
+
+								<td>
+									@documento.MesDocumento.ToString("00")/@documento.AnioDocumento
+								</td>
+
+								<td class="text-center">
+									<div class="d-flex justify-content-center gap-2 flex-wrap">
+
+										<a asp-controller="Documentos"
+										   asp-action="ShowPdf"
+										   asp-route-id="@documento.Id"
+										   target="_blank"
+										   rel="noopener"
+										   class="btn btn-primary btn-sm">
+											<i class="bi bi-file-earmark-pdf"></i>
+											Ver PDF
+										</a>
+
+										<form asp-controller="Documentos"
+											  asp-action="Delete"
+											  asp-route-id="@documento.Id"
+											  method="post"
+											  class="d-inline"
+											  onsubmit="return confirm('¿Estás segura de que deseas eliminar este documento y su PDF? Esta acción no se puede deshacer.');">
+
+											<button type="submit" class="btn btn-danger btn-sm">
+												<i class="bi bi-trash"></i>
+												Eliminar
+											</button>
+
+										</form>
+
+									</div>
+								</td>
+
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+
+	</div>
+</div>

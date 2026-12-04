@@ -1,0 +1,46 @@
+﻿@model IEnumerable<SistemaBusqueda.Models.Documento>
+@{
+	ViewData["Title"] = "Acerca";
+}
+
+<partial name="_EncabezadoSistema" />
+
+<div class="card">
+	<div class="card-body">
+		<h4>Acerca del Sistema</h4>
+		<p>
+			Sistema desarrollado para el Departamento de Posgrado e Investigación
+			del Instituto Tecnológico Superior del Occidente del Estado de Hidalgo
+			con el objetivo de organizar y consultar documentos de manera centralizada.
+		</p>
+	</div>
+</div>
+
+<br>
+
+<div class="card">
+	<div class="card-body">
+		<h4> Extras </h4>
+		<a asp-controller="Documentos"
+		   asp-action="GetJsonDoc"
+		   target="_blank"
+		   rel="noopener"
+		   class="btn btn-primary btn-sm">
+			Ver archivo JSON
+		</a>
+		<p class="text-muted small mb-0">
+			* Sirve para ver los registros de la base de datos de forma básica y ayudar
+			a la recuperación de metadatos en caso de eliminación.
+		</p>
+		<br>
+		<a href="https://github.com/dangeles05/Sistema-de-Gestion-de-Proyectos-Academicos"
+		   target="_blank"
+		   class="btn btn-primary btn-sm"
+		   rel="noopener">
+			Repositorio Oficial de el Sistema (Github)
+		</a>
+		<p class="text-muted small mb-0">
+			* Documentación del sistema
+		</p>
+	</div>
+</div>

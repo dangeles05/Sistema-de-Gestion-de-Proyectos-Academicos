@@ -1,0 +1,260 @@
+﻿@model SistemaBusqueda.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<partial name="_EncabezadoSistema" />
+
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["MensajeExito"]
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="mb-5">
+    <h3 class="mb-3">Bienvenido(a)</h3>
+
+    <p class="text-muted">
+        Sistema para la administración de proyectos académicos,
+        a continuación se describen los proyectos actualmente respaldados.
+    </p>
+</div>
+
+<!-- Resumen general -->
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card resumen-card">
+            <div class="card-body text-center">
+                <h1>@Model.TotalProyectos</h1>
+                <h5>Proyectos</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card resumen-card">
+            <div class="card-body text-center">
+                <h1>@Model.TotalLineasInvestigacion</h1>
+                <h5>Líneas de Investigación</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card resumen-card">
+            <div class="card-body text-center">
+                <h1>@Model.TotalInformes</h1>
+                <h5>Informes</h5>
+            </div>
+        </div>
+    </div>
+
+</div>
+<br />
+
+<!-- Buscador -->
+<div class="card">
+    <div class="card-header">
+        Buscar documentos
+    </div>
+
+    <div class="card-body">
+        <form asp-controller="Busqueda"
+              asp-action="Index"
+              method="get">
+
+            <div class="row g-2">
+                <div class="col-md-9">
+                    <input type="text"
+                           name="nombre"
+                           class="form-control"
+                           placeholder="Buscar por nombre..."
+                           aria-label="Nombre del documento" />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Buscar
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<br />
+
+<!-- Sección de estadisticas -->
+<div class="card">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h4>Estadisticas Generales</h4>
+                <p class="mb-3">
+                    Consulta y analiza la información registrada en el
+                    Sistema, como documentos por asesor, años mas concurridos
+                    y informes por departamento.
+                </p>
+                <div>
+                    <a asp-controller="Estadisticas"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Continuar
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <img src="~/imgs/pastel.png"
+                     alt="Estadísticas"
+                     class="img-fluid"
+                     style="max-height: 150px;" />
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+
+<!-- Documentos recientes en tarjetas -->
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between
+                align-items-center flex-wrap gap-2">
+
+        <span>Documentos recientes</span>
+
+        <a asp-controller="Documentos"
+           asp-action="ListaDocumentos"
+           class="btn-primary btn-sm">
+            Ver todos los documentos
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        @if (Model.DocumentosRecientes == null ||
+                Model.DocumentosRecientes.Count == 0)
+        {
+            <div class="text-center text-muted py-4">
+                Aún no existen documentos registrados.
+            </div>
+        }
+        else
+        {
+			<div class="row g-4">
+
+				@foreach (var documento in Model.DocumentosRecientes.Take(3))
+				{
+					var tipoMostrar = documento.TipoDocumento switch
+					{
+						"Proyecto" => "Proyecto",
+						"LineaInvestigacion" => "Línea de investigación",
+						"Informe" => "Informe",
+						_ => documento.TipoDocumento
+					};
+
+					<div class="col-12 col-sm-6 col-md-4">
+
+						<div class="card h-100 shadow-sm documento-reciente-card">
+
+							<!-- Miniatura clicable -->
+							<a asp-controller="Documentos"
+							   asp-action="ShowPdf"
+							   asp-route-id="@documento.Id"
+							   target="_blank"
+							   rel="noopener"
+							   class="text-decoration-none text-reset">
+
+
+                                <div class="position-relative bg-light border-bottom overflow-hidden"
+                                     style="height: 180px;">
+
+                                    <iframe 
+                                        src="@Url.Action("ShowPdf", "Documentos",
+                                            new { id = documento.Id })#page=1&toolbar=0&navpanes=0&scrollbar=0"
+                                        title="Vista previa de @documento.Nombre"
+                                        loading="lazy"
+                                        tabindex="-1"
+                                        aria-hidden="true"
+                                        style="width: 100%;
+                                            height: 360px;
+                                            border: 0;
+                                            pointer-events: none;
+                                            transform: scale(1);
+                                            transform-origin: top left;">
+                                    </iframe>
+
+                                    <span class="badge bg-primary position-absolute bottom-0 end-0 m-2">
+                                        PDF
+                                    </span>
+                                </div>
+                                    
+							</a>
+
+							<!-- Información del documento -->
+							<div class="card-body">
+
+								<h6 class="fw-bold mb-2 text-truncate"
+									title="@documento.Nombre">
+									@documento.Nombre
+								</h6>
+
+								<p class="text-muted small mb-2">
+									@tipoMostrar
+								</p>
+
+								<p class="small mb-0">
+									<span class="text-muted">Fecha:</span>
+									@documento.MesDocumento.ToString("00")/@documento.AnioDocumento
+								</p>
+
+							</div>
+
+							<!-- Acciones independientes -->
+							<div class="card-footer bg-white d-flex
+		                            justify-content-between align-items-center gap-2 flex-wrap">
+
+								<a asp-controller="Documentos"
+								   asp-action="ShowPdf"
+								   asp-route-id="@documento.Id"
+								   target="_blank"
+								   rel="noopener"
+                                   class="btn btn-primary btn-sm">
+									<i class="bi bi-file-earmark-pdf"></i>
+									Ver PDF
+								</a>
+
+								<form asp-controller="Documentos"
+									  asp-action="Delete"
+									  asp-route-id="@documento.Id"
+									  method="post"
+									  onsubmit="return confirm('¿Estás segura de que deseas eliminar este documento y su PDF? Esta acción no se puede deshacer.');">
+
+									<button type="submit"
+                                            class="btn btn-danger btn-sm">
+										<i class="bi bi-trash"></i>
+										Eliminar
+									</button>
+
+								</form>
+
+							</div>
+
+						</div>
+
+					</div>
+				}
+
+			</div>
+        }
+
+    </div>
+</div>
